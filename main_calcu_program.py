@@ -47,8 +47,6 @@ class CalculatorApp:
         
         control_frame = tk.Frame(self.root, bg="#f0f0f0")
         control_frame.pack(pady=10)
-        
-        # --- BUTTONS LINKED TO Clear and Exit ---
         btn_clear = tk.Button(control_frame, text="Clear", width=10, bg="#9E9E9E", fg="white", command=self.clear_fields)
         btn_clear.grid(row=0, column=0, padx=10)
         btn_exit = tk.Button(control_frame, text="Exit", width=10, bg="#607D8B", fg="white", command=self.exit_program)
@@ -62,12 +60,14 @@ class CalculatorApp:
             return None, None
         return num1, num2
 
+    # --- UPDATED MATH METHODS TO INCLUDE ask_try_again ---
     def perform_addition(self):
         num1, num2 = self.get_input_values()
         if num1 is not None:
             try:
                 result = self.calculator.add(num1, num2) 
                 self.result_label.config(text=f"{result}")
+                self.ask_try_again()
             except Exception as e:
                 messagebox.showerror("Error", str(e))
 
@@ -77,6 +77,7 @@ class CalculatorApp:
             try:
                 result = self.calculator.subtract(num1, num2)
                 self.result_label.config(text=f"{result}")
+                self.ask_try_again()
             except Exception as e:
                 messagebox.showerror("Error", str(e))
 
@@ -85,7 +86,9 @@ class CalculatorApp:
         if num1 is not None:
             try:
                 result = self.calculator.multiply(num1, num2)
+                self.result_label.config(text=f"{res}") # Keep res as per source logic if needed
                 self.result_label.config(text=f"{result}")
+                self.ask_try_again()
             except Exception as e:
                 messagebox.showerror("Error", str(e))
 
@@ -95,22 +98,30 @@ class CalculatorApp:
             try:
                 result = self.calculator.divide(num1, num2)
                 self.result_label.config(text=f"{result}")
+                self.ask_try_again()
             except ZeroDivisionError as e:
                 messagebox.showerror("Division Error", str(e))
             except Exception as e:
                 messagebox.showerror("Error", str(e))
 
-    # --- CLEAR AND EXIT METHODS ADDED HERE ---
+    # --- TRY AGAIN METHOD ADDED HERE ---
+    def ask_try_again(self):
+        """Prompt user for another round"""
+        if messagebox.askyesno("Try Again?", "Do you want to perform another calculation?"):
+            self.clear_fields()
+        else:
+            messagebox.showinfo("Thank you!", "Thank you for using the calculator!")
+            self.root.quit()
+
     def clear_fields(self):
-        """Clear all input fields and result"""
         self.num1_entry.delete(0, tk.END)
         self.num2_entry.delete(0, tk.END)
         self.result_label.config(text="0")
         self.num1_entry.focus()
 
     def exit_program(self):
-        """Exit the program with confirmation"""
         if messagebox.askyesno("Exit", "Are you sure you want to exit?"):
+            messagebox.showinfo("Thank you!", "Thank you!")
             self.root.quit()
 
 def main():
