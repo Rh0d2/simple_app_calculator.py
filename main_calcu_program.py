@@ -38,13 +38,21 @@ class CalculatorApp:
         tk.Button(button_frame, text="Multiplication (×)", width=12, bg="#FF9800", fg="white").grid(row=1, column=0, padx=5, pady=5)
         tk.Button(button_frame, text="Division (÷)", width=12, bg="#F44336", fg="white").grid(row=1, column=1, padx=5, pady=5)
 
-        # --- NEW CODE FOR STAGE 11 ---
         # Result Frame
         result_frame = tk.Frame(self.root, bg="#f0f0f0")
         result_frame.pack(pady=20)
         tk.Label(result_frame, text="Result:", font=("Arial", 12, "bold"), bg="#f0f0f0").pack()
         
-        # BUG: width=5 is way too small for long numbers
+        # Control Buttons Frame
+        control_frame = tk.Frame(self.root, bg="#f0f0f0")
+        control_frame.pack(pady=10)
+        
+        btn_clear = tk.Button(control_frame, text="Clear", font=("Arial", 11), width=10, bg="#9E9E9E", fg="white", bd=0, cursor="hand2")
+        btn_clear.grid(row=0, column=0, padx=10)
+        
+        btn_exit = tk.Button(control_frame, text="Exit", font=("Arial", 11), width=10, bg="#607D8B", fg="white", bd=0, cursor="hand2")
+        btn_exit.grid(row=0, column=1, padx=10)
+
         self.result_label = tk.Label(
             result_frame, 
             text="0", 
