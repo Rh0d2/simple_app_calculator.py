@@ -6,7 +6,7 @@ from calcu_functions import CalcuFunctions
 class CalculatorApp:
     def __init__(self, root):
         self.root = root
-        self.root.title("Simple Calculator")
+        self.root.title("Calculator")
         self.root.geometry("400x500")
         self.root.resizable(False, False)
         self.root.configure(bg="#f0f0f0")
@@ -14,7 +14,7 @@ class CalculatorApp:
         self.create_widgets()
     
     def create_widgets(self):
-        tk.Label(self.root, text="Simple Calculator", font=("Arial", 20, "bold"), bg="#f0f0f0", fg="#333333").pack(pady=20)
+        tk.Label(self.root, text="Maangas Calculator", font=("Arial", 20, "bold"), bg="#f0f0f0", fg="#333333").pack(pady=20)
         input_frame = tk.Frame(self.root, bg="#f0f0f0")
         input_frame.pack(pady=10)
         tk.Label(input_frame, text="First Number:", font=("Arial", 12), bg="#f0f0f0").grid(row=0, column=0, padx=10, pady=10, sticky="w")
@@ -33,12 +33,15 @@ class CalculatorApp:
         btn_add = tk.Button(button_frame, text="Addition (+)", width=12, bg="#4CAF50", fg="white", command=self.perform_addition)
         btn_add.grid(row=0, column=0, padx=5, pady=5)
         
-        # --- BUTTON LINKED TO perform_subtraction ---
         btn_subtract = tk.Button(button_frame, text="Subtraction (-)", width=12, bg="#2196F3", fg="white", command=self.perform_subtraction)
         btn_subtract.grid(row=0, column=1, padx=5, pady=5)
         
-        tk.Button(button_frame, text="Multiplication (×)", width=12, bg="#FF9800", fg="white").grid(row=1, column=0, padx=5, pady=5)
-        tk.Button(button_frame, text="Division (÷)", width=12, bg="#F44336", fg="white").grid(row=1, column=1, padx=5, pady=5)
+        # --- BUTTONS LINKED TO Multiplication and Division ---
+        btn_multiply = tk.Button(button_frame, text="Multiplication (×)", width=12, bg="#FF9800", fg="white", command=self.perform_multiplication)
+        btn_multiply.grid(row=1, column=0, padx=5, pady=5)
+        
+        btn_divide = tk.Button(button_frame, text="Division (÷)", width=12, bg="#F44336", fg="white", command=self.perform_division)
+        btn_divide.grid(row=1, column=1, padx=5, pady=5)
         
         result_frame = tk.Frame(self.root, bg="#f0f0f0")
         result_frame.pack(pady=20)
@@ -69,12 +72,33 @@ class CalculatorApp:
                 messagebox.showerror("Error", str(e))
 
     def perform_subtraction(self):
-        """Perform subtraction operation"""
         num1, num2 = self.get_input_values()
         if num1 is not None:
             try:
                 result = self.calculator.subtract(num1, num2)
                 self.result_label.config(text=f"{result}")
+            except Exception as e:
+                messagebox.showerror("Error", str(e))
+
+    def perform_multiplication(self):
+        """Perform multiplication operation"""
+        num1, num2 = self.get_input_values()
+        if num1 is not None:
+            try:
+                result = self.calculator.multiply(num1, num2)
+                self.result_label.config(text=f"{result}")
+            except Exception as e:
+                messagebox.showerror("Error", str(e))
+
+    def perform_division(self):
+        """Perform division operation"""
+        num1, num2 = self.get_input_values()
+        if num1 is not None:
+            try:
+                result = self.calculator.divide(num1, num2)
+                self.result_label.config(text=f"{result}")
+            except ZeroDivisionError as e:
+                messagebox.showerror("Division Error", str(e))
             except Exception as e:
                 messagebox.showerror("Error", str(e))
 
