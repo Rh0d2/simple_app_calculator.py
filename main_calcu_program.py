@@ -6,7 +6,7 @@ from calcu_functions import CalcuFunctions
 class CalculatorApp:
     def __init__(self, root):
         self.root = root
-        self.root.title("Simple Calculator")
+        self.root.title("Calculator")
         self.root.geometry("400x500")
         self.root.resizable(False, False)
         self.root.configure(bg="#f0f0f0")
@@ -14,14 +14,12 @@ class CalculatorApp:
         self.create_widgets()
     
     def create_widgets(self):
-        tk.Label(self.root, text="Simple Calculator", font=("Arial", 20, "bold"), bg="#f0f0f0", fg="#333333").pack(pady=20)
+        tk.Label(self.root, text="Maangas na Calculator", font=("Arial", 20, "bold"), bg="#f0f0f0", fg="#333333").pack(pady=20)
         input_frame = tk.Frame(self.root, bg="#f0f0f0")
         input_frame.pack(pady=10)
-        
         tk.Label(input_frame, text="First Number:", font=("Arial", 12), bg="#f0f0f0").grid(row=0, column=0, padx=10, pady=10, sticky="w")
         self.num1_entry = tk.Entry(input_frame, font=("Arial", 12), width=20, bd=2, relief="solid")
         self.num1_entry.grid(row=0, column=1, padx=10, pady=10)
-        
         tk.Label(input_frame, text="Second Number:", font=("Arial", 12), bg="#f0f0f0").grid(row=1, column=0, padx=10, pady=10, sticky="w")
         self.num2_entry = tk.Entry(input_frame, font=("Arial", 12), width=20, bd=2, relief="solid")
         self.num2_entry.grid(row=1, column=1, padx=10, pady=10)
@@ -29,11 +27,9 @@ class CalculatorApp:
         operations_frame = tk.Frame(self.root, bg="#f0f0f0")
         operations_frame.pack(pady=20)
         tk.Label(operations_frame, text="Choose Operation:", font=("Arial", 12, "bold"), bg="#f0f0f0").pack(pady=10)
-        
         button_frame = tk.Frame(operations_frame, bg="#f0f0f0")
         button_frame.pack()
         
-        # --- BUTTON LINKED TO perform_addition ---
         btn_add = tk.Button(button_frame, text="Addition (+)", width=12, bg="#4CAF50", fg="white", command=self.perform_addition)
         btn_add.grid(row=0, column=0, padx=5, pady=5)
         
@@ -67,8 +63,8 @@ class CalculatorApp:
             return
         
         try:
-            # BUG: Intentionally missing 'self.' before calculator
-            result = calculator.add(num1, num2) 
+            # FIX: Added self.
+            result = self.calculator.add(num1, num2) 
             self.result_label.config(text=f"{result}")
         except Exception as e:
             messagebox.showerror("Error", str(e))
