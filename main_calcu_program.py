@@ -51,7 +51,7 @@ class CalculatorApp:
             font=("Arial", 18, "bold"), 
             bg="white", 
             fg="#333333", 
-            width=5, 
+            width=25, 
             height=2, 
             bd=2, 
             relief="solid"
