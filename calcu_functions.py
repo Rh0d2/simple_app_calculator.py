@@ -13,3 +13,12 @@ class CalcuFunctions(BaseCalculator):
         """Add two numbers"""
         self.result = float(num1) + float(num2)
         return self.result
+    def subtract(self, num1, num2):
+        """Subtract two numbers"""
+        self.result = float(num1) - float(num2)
+        return self.result
+    
+    def multiply(self, num1, num2):
+        """Multiply two numbers"""
+        self.result = float(num1) * float(num2)
+        return self.result
